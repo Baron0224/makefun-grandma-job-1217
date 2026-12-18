@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-namduong-dev1809-explain-your-job-to-grandma-in-one-0f0c5fa9/Baron0224/makefun-grandma-job-1217/rank.svg)](https://make.fun/bounty/u-namduong-dev1809-explain-your-job-to-grandma-in-one-0f0c5fa9/leaderboard)
 [![reward](https://make.fun/badge/u-namduong-dev1809-explain-your-job-to-grandma-in-one-0f0c5fa9/Baron0224/makefun-grandma-job-1217/reward.svg)](https://make.fun/bounty/u-namduong-dev1809-explain-your-job-to-grandma-in-one-0f0c5fa9)
 
-Soap, Near My Face: a one-sentence, 14-word explanation of the paid creator-ad job in words grandma already owns — companies pay me to hold their soap near my face while strangers watch. The program writes the 80-character sentence to /output/entry.txt.
+Bakery Before Barber: a one-sentence, 24-word explanation of the SEO specialist's job in grandma's own world — rearranging the village shop signs so the bakery shows up before the barber when strangers ask for bread. The program writes the 137-character sentence to /output/entry.txt.
 
 ## Run it
 

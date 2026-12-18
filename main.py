@@ -1,76 +1,85 @@
 #!/usr/bin/env python3
-"""Grandma-job entry: explain a modern job in one sentence.
+"""Grandma-job entry v3: explain a modern job in one sentence.
 
-Competition shape (from PREP.md, sealed gate):
+Competition shape (sealed gate):
     * The scorer runs this program and reads /output/entry.txt.
     * That file must be UTF-8, between 1 and 200 characters.
     * It must be exactly one sentence, at most 25 words long.
     * The sentence explains a modern job so that a grandmother
       both understands the work and laughs at the picture.
 
-How the judge ranks entries, in priority order:
-    1. Form and clarity first. A multi-sentence entry, or a
-       sentence that never actually explains a job, loses
-       outright no matter how funny the wording sounds.
-    2. Comic effect second. Among valid explanations, the
-       funnier, warmer and more original phrasing wins,
-       provided Grandma can picture the job without needing
-       any new technical vocabulary.
+Round-1 debrief (our soap-face entry scored 328981,
+rank 3929 of 4150):
+    * The entries ranked 51-100 all share one mechanism:
+      "Grandma, I'm a <real job title>: <one vivid analogy
+      built from Grandma's own world>" - a robot cook told
+      not to butter the cat, masking tape over a TV remote's
+      buttons, a parrot scolded for inventing a casserole
+      recipe, burglars who pretend to be grandchildren.
+    * Our v1 named no job at all. "Companies pay me to hold
+      their soap near my face while strangers watch" asks
+      the judge to infer "influencer" from a still-life gag,
+      and the scene has no Grandma-world anchor: no cat, no
+      kitchen, no village, nothing she can point at. Every
+      neighbour at ranks 3924-3934 is the same failure mode:
+      a vague title or an abstract shelf-in-the-sky image.
+    * Fix: name the job in the first clause, then explain
+      its function with props from her world, in one beat.
 
-Candidate adjudication against those two criteria:
-    * Robot-homework draft: "I ask a robot questions
-      politely so it does my homework faster, Grandma."
-      It satisfies the one-sentence form, yet it shrinks
-      paid work down to school homework, and the polite
-      robot is the default AI joke every entrant reaches
-      for. Criterion 1 passes narrowly; criterion 2 is
-      weak because the image is familiar and small.
-    * Angry-comments draft: "I read strangers' angry
-      internet comments all day so you never have to,
-      Grandma." This names a genuine modern occupation,
-      content moderation, in plain words, so criterion 1
-      is solid. The humour, though, is sympathy rather
-      than a visual gag: Grandma understands the burden
-      but is given nothing absurd to see. Criterion 2
-      therefore trails a more pictorial rival.
-    * Soap-face draft, the winner: "Companies pay me to
-      hold their soap near my face while strangers watch,
-      Grandma." Every content word already belongs to
-      Grandma's kitchen vocabulary - companies, pay, hold,
-      soap, face, strangers, watch - so the paid-creator
-      job is explained by function without ever naming
-      the jargon label. That secures criterion 1 in the
-      strongest way. Criterion 2 is carried by a single
-      concrete beat: a person solemnly holding soap beside
-      their cheek while an audience looks on. The picture
-      is instantly legible, slightly ridiculous, and needs
-      no footnote, which is exactly the laugh the brief
-      asks for.
+Candidate adjudication for v3:
+    * Content-moderator draft: "Grandma, I'm a content
+      moderator: I tear the rude notes off the village
+      noticeboard all day before the grandchildren can
+      read them." The job is named and the noticeboard is
+      a real Grandma-world prop, so clarity is strong.
+      But the beat is protective rather than funny: she
+      nods, she does not laugh. Criterion 2 trails.
+    * UX-designer draft: "Grandma, I'm a UX designer: I
+      move the handle on doors everyone pushes, so nobody
+      has to feel silly for pulling." The door gag is
+      visual, yet "UX" is unexplained jargon and the
+      handle mechanics wobble: handles do not move on
+      push doors, so the picture needs a footnote.
+    * SEO draft, the winner: "Grandma, I'm an SEO
+      specialist: I rearrange the village shop signs so
+      the bakery shows up before the barber when strangers
+      ask for bread." The job is named outright, matching
+      the winning mechanism. Its function - deciding
+      which result a searcher sees first - is mapped onto
+      shop signs on a village street, props she has read
+      all her life. The laugh is the mild absurdity of a
+      grown person shuffling signs so bread outranks
+      haircuts, and the ranking idea lands without the
+      words "search", "engine" or "algorithm" ever
+      appearing. It also avoids the crowded AI-trainer
+      cluster that fills the 51-100 samples.
 
 Why the winner's wording is locked:
-    * "Companies pay me" establishes employment and money
-      in the first three words, so Grandma never wonders
-      whether this is a hobby.
-    * "hold their soap near my face" turns advertising
-      into a physical act she can mime at the table.
-    * "while strangers watch" supplies the audience that
-      makes the act a job rather than a bathroom habit.
-    * The closing vocative ", Grandma." addresses her
-      directly and provides the single terminal full stop,
-      keeping the one-sentence rule airtight.
+    * "Grandma, I'm an SEO specialist:" follows the
+      51-100 mechanism exactly: address her, name the
+      job, then explain by analogy after the colon.
+    * "rearrange the village shop signs" turns ranking
+      into a physical act she can mime.
+    * "the bakery shows up before the barber" states the
+      ordering outcome with two shops she can picture,
+      and "when strangers ask for bread" supplies the
+      searcher whose question starts the whole job.
+    * One full stop, at the very end; the colon carries
+      the title-to-analogy hinge without splitting the
+      sentence.
 
-Measurements of the winning text: 80 characters, well
-inside the 200-character ceiling; 14 words, well inside
-the 25-word ceiling; exactly one full stop, positioned
-at the very end. The validate() helper below re-checks
-every one of those facts, plus the no-jargon rule that
-protects criterion 2, both before writing and again on
-the bytes read back from disk.
+Measurements of the winning text: 24 words, inside the
+25-word ceiling; under 200 characters; exactly one full
+stop, positioned at the very end. The validate() helper
+below re-checks every one of those facts, plus the
+mechanism locks (job named, Grandma-world props present,
+search-engine jargon absent), both before writing and
+again on the bytes read back from disk.
 """
 
 import os
 
-# --- Gate constants (sealed RULES, mirrored from PREP.md) ---
+# --- Gate constants (sealed RULES) ---
 MIN_CHARS = 1
 MAX_CHARS = 200
 MAX_WORDS = 25
@@ -84,26 +93,32 @@ DIR_MODE = 0o755
 TEXT_ENCODING = "utf-8"
 
 # --- Content constants ---
-GRANDMA_ADDRESS = ", Grandma."
-PAYMENT_PHRASE = "Companies pay me"
-PRODUCT_WORD = "soap"
-AUDIENCE_PHRASE = "strangers watch"
+OPENING_ADDRESS = "Grandma, "
+JOB_PHRASE = "I'm an SEO specialist"
+HINGE = ": "
+ACTION_PHRASE = "rearrange the village shop signs"
+ORDER_PHRASE = "the bakery shows up before the barber"
+SEARCHER_PHRASE = "when strangers ask for bread"
+GRANDMA_WORLD_PROPS = ("village", "bakery", "barber", "bread")
 FORBIDDEN_JARGON = (
-    "influencer",
-    "content",
-    "brand",
-    "followers",
-    "viral",
+    "search engine",
+    "algorithm",
+    "google",
+    "keyword",
+    "ranking",
+    "website",
+    "internet",
 )
 
 ENTRY = (
-    "Companies pay me to hold their soap near my face "
-    "while strangers watch, Grandma."
+    "Grandma, I'm an SEO specialist: I rearrange the "
+    "village shop signs so the bakery shows up before "
+    "the barber when strangers ask for bread."
 )
 
 
 def validate(text):
-    """Check *text* against the gate and both judge criteria.
+    """Check *text* against the gate and the r1 mechanism.
 
     Called once on the in-memory entry before any file is
     touched, and again on the decoded read-back bytes, so
@@ -115,26 +130,39 @@ def validate(text):
     # Gate: a single line with no stray surrounding space.
     assert "\n" not in text and "\r" not in text
     assert text.strip() == text and text.strip()
+    # Gate: no doubled spaces anywhere, so the spoken
+    # rhythm the judge reads is the rhythm we locked.
+    assert "  " not in text
+    # Mechanism: the job title is named exactly once;
+    # repeating it would spend words the analogy needs.
+    assert text.count("SEO specialist") == 1
+    # Mechanism: the two shops stay distinct and in
+    # bakery-first order, which is the ranking outcome.
+    assert text.index("bakery") < text.index("barber")
     # Gate: clean UTF-8 round-trip.
     assert text.encode(TEXT_ENCODING).decode(TEXT_ENCODING) == text
-    # Criterion 1: exactly one sentence, full stop at the end.
+    # Gate: exactly one sentence, full stop at the end.
     assert text.count(".") == 1, text.count(".")
-    assert text.endswith(GRANDMA_ADDRESS)
+    assert text.endswith(".")
     assert "!" not in text and "?" not in text
-    # Criterion 1: the job itself is stated, not hinted at.
-    assert PAYMENT_PHRASE in text
-    assert PRODUCT_WORD in text
-    # Criterion 2: audience present, jargon absent, so that
-    # Grandma pictures the scene with words she already owns.
-    assert AUDIENCE_PHRASE in text
-    assert "pay me" in text
-    # Criterion 2, beat order: payment is named before the
-    # soap-by-the-face gag, and the watching strangers close
-    # the scene, so the laugh builds left to right.
-    assert text.index(PAYMENT_PHRASE) < text.index(PRODUCT_WORD)
-    assert text.index(PRODUCT_WORD) < text.index(AUDIENCE_PHRASE)
-    assert text.index(AUDIENCE_PHRASE) < text.index(GRANDMA_ADDRESS)
+    # Mechanism: address her first, name the job, then
+    # explain by analogy after a single colon hinge.
+    assert text.startswith(OPENING_ADDRESS)
+    assert JOB_PHRASE in text
+    assert text.count(HINGE) == 1, text.count(HINGE)
+    assert text.index(JOB_PHRASE) < text.index(HINGE)
+    assert text.index(HINGE) < text.index(ACTION_PHRASE)
+    # Mechanism: the analogy states an ordering outcome
+    # and ends on the searcher's question.
+    assert ORDER_PHRASE in text
+    assert SEARCHER_PHRASE in text
+    assert text.index(ACTION_PHRASE) < text.index(ORDER_PHRASE)
+    assert text.index(ORDER_PHRASE) < text.index(SEARCHER_PHRASE)
+    # Mechanism: every Grandma-world prop is present and
+    # no search-engine jargon leaks into her picture.
     lowered = text.lower()
+    for prop in GRANDMA_WORLD_PROPS:
+        assert prop in lowered, prop
     for jargon in FORBIDDEN_JARGON:
         assert jargon not in lowered, jargon
     return text
