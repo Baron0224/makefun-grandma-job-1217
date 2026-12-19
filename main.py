@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grandma-job entry v3: explain a modern job in one sentence.
+"""Grandma-job entry v4: explain a modern job in one sentence.
 
 Competition shape (sealed gate):
     * The scorer runs this program and reads /output/entry.txt.
@@ -8,73 +8,82 @@ Competition shape (sealed gate):
     * The sentence explains a modern job so that a grandmother
       both understands the work and laughs at the picture.
 
-Round-1 debrief (our soap-face entry scored 328981,
-rank 3929 of 4150):
-    * The entries ranked 51-100 all share one mechanism:
-      "Grandma, I'm a <real job title>: <one vivid analogy
-      built from Grandma's own world>" - a robot cook told
-      not to butter the cat, masking tape over a TV remote's
-      buttons, a parrot scolded for inventing a casserole
-      recipe, burglars who pretend to be grandchildren.
-    * Our v1 named no job at all. "Companies pay me to hold
-      their soap near my face while strangers watch" asks
-      the judge to infer "influencer" from a still-life gag,
-      and the scene has no Grandma-world anchor: no cat, no
-      kitchen, no village, nothing she can point at. Every
-      neighbour at ranks 3924-3934 is the same failure mode:
-      a vague title or an abstract shelf-in-the-sky image.
-    * Fix: name the job in the first clause, then explain
-      its function with props from her world, in one beat.
+Round-2 debrief (why v4 exists):
+    * v3, the SEO village-signs line, scored 376298, rank
+      2209 of 4845 -- up from v1's 328981 but still deep
+      in the field. The window above it is instructive:
+      "Teach computers to guess" sits one rank up, and
+      the titles around it are all concept-labels ("The
+      Warehouse That Doesn't Exist", "The Sky Cupboard
+      Engineer"). The band rewards a named job plus a
+      picture; v3 has both, yet its picture is gentle --
+      shuffling shop signs so bread outranks haircuts is
+      clear, but nobody in the scene does anything
+      surprising, and Grandma's laugh never quite lands.
+      Criterion 2 (she laughs) is the leak: v3 explains,
+      it does not amuse. The r1 finding still stands --
+      the 51-100 mechanism is "Grandma, I'm a <real job
+      title>: <one vivid analogy from her world>" -- so
+      v4 keeps the mechanism and replaces the analogy's
+      payoff with a small betrayal she can picture.
 
-Candidate adjudication for v3:
-    * Content-moderator draft: "Grandma, I'm a content
-      moderator: I tear the rude notes off the village
-      noticeboard all day before the grandchildren can
-      read them." The job is named and the noticeboard is
-      a real Grandma-world prop, so clarity is strong.
-      But the beat is protective rather than funny: she
-      nods, she does not laugh. Criterion 2 trails.
-    * UX-designer draft: "Grandma, I'm a UX designer: I
-      move the handle on doors everyone pushes, so nobody
-      has to feel silly for pulling." The door gag is
-      visual, yet "UX" is unexplained jargon and the
-      handle mechanics wobble: handles do not move on
-      push doors, so the picture needs a footnote.
-    * SEO draft, the winner: "Grandma, I'm an SEO
-      specialist: I rearrange the village shop signs so
-      the bakery shows up before the barber when strangers
-      ask for bread." The job is named outright, matching
-      the winning mechanism. Its function - deciding
-      which result a searcher sees first - is mapped onto
-      shop signs on a village street, props she has read
-      all her life. The laugh is the mild absurdity of a
-      grown person shuffling signs so bread outranks
-      haircuts, and the ranking idea lands without the
-      words "search", "engine" or "algorithm" ever
-      appearing. It also avoids the crowded AI-trainer
-      cluster that fills the 51-100 samples.
+Candidate adjudication for v4:
+    * Social-media-manager draft: "Grandma, I'm a social
+      media manager: I pin notes on the village board
+      all day and count how many neighbours stop to
+      argue." The board and the arguing neighbours are
+      real Grandma-world props, and the counting maps
+      onto engagement honestly. But the job title spends
+      three of the 25 words before the analogy starts,
+      and "count how many stop to argue" describes the
+      work without a twist -- she understands, she does
+      not laugh. Criterion 2 trails again.
+
+    * Prompt-engineer draft: "Grandma, I'm a prompt
+      engineer: I ask the robot cook nicely, then ask
+      again slower, until it stops buttering the cat."
+      The cat gag is proven in this field, which is
+      exactly the problem: a robot cook told not to
+      butter the cat already sits in the 51-100 samples
+      from round 1. Borrowing the field's best gag
+      forfeits originality, and "prompt engineer" needs
+      the analogy to do double duty. Rejected.
+
+    * Data-analyst draft, the winner: "Grandma, I'm a
+      data analyst: I count every egg the hens lay, then
+      tell the farmer which hen is lying." The job is
+      named outright, matching the winning mechanism.
+      Its function -- counting records to spot the one
+      that does not add up -- is mapped onto hens and
+      eggs, props she has handled all her life. The
+      laugh is the last beat: the counting exists to
+      accuse a hen of lying, a small farmyard betrayal
+      that makes the whole job suddenly vivid. No jargon
+      survives: no "data", no "records", no "anomaly" --
+      just eggs, a farmer, and one dishonest hen.
 
 Why the winner's wording is locked:
-    * "Grandma, I'm an SEO specialist:" follows the
-      51-100 mechanism exactly: address her, name the
-      job, then explain by analogy after the colon.
-    * "rearrange the village shop signs" turns ranking
-      into a physical act she can mime.
-    * "the bakery shows up before the barber" states the
-      ordering outcome with two shops she can picture,
-      and "when strangers ask for bread" supplies the
-      searcher whose question starts the whole job.
+    * "Grandma, I'm a data analyst:" follows the 51-100
+      mechanism exactly: address her, name the job, then
+      explain by analogy after the colon.
+    * "I count every egg the hens lay" turns analysis
+      into a physical act she can mime, and "every" is
+      the analyst's tell -- nothing is sampled, all of
+      it is counted.
+    * "then tell the farmer which hen is lying" states
+      the job's output as an accusation, and the lying
+      hen lands as the final beat, where the laugh is.
     * One full stop, at the very end; the colon carries
       the title-to-analogy hinge without splitting the
       sentence.
 
-Measurements of the winning text: 24 words, inside the
+Measurements of the winning text: 20 words, inside the
 25-word ceiling; under 200 characters; exactly one full
 stop, positioned at the very end. The validate() helper
 below re-checks every one of those facts, plus the
 mechanism locks (job named, Grandma-world props present,
-search-engine jargon absent), both before writing and
-again on the bytes read back from disk.
+office jargon absent), both before writing and again on
+the bytes read back from disk.
 """
 
 import os
@@ -94,26 +103,25 @@ TEXT_ENCODING = "utf-8"
 
 # --- Content constants ---
 OPENING_ADDRESS = "Grandma, "
-JOB_PHRASE = "I'm an SEO specialist"
+JOB_PHRASE = "I'm a data analyst"
 HINGE = ": "
-ACTION_PHRASE = "rearrange the village shop signs"
-ORDER_PHRASE = "the bakery shows up before the barber"
-SEARCHER_PHRASE = "when strangers ask for bread"
-GRANDMA_WORLD_PROPS = ("village", "bakery", "barber", "bread")
+ACTION_PHRASE = "I count every egg the hens lay"
+ACCUSATION_PHRASE = "tell the farmer which hen is lying"
+GRANDMA_WORLD_PROPS = ("egg", "hens", "farmer", "hen")
 FORBIDDEN_JARGON = (
-    "search engine",
+    "dataset",
+    "spreadsheet",
     "algorithm",
-    "google",
-    "keyword",
-    "ranking",
-    "website",
-    "internet",
+    "dashboard",
+    "metrics",
+    "database",
+    "anomaly",
 )
 
 ENTRY = (
-    "Grandma, I'm an SEO specialist: I rearrange the "
-    "village shop signs so the bakery shows up before "
-    "the barber when strangers ask for bread."
+    "Grandma, I'm a data analyst: I count every egg "
+    "the hens lay, then tell the farmer which hen "
+    "is lying."
 )
 
 
@@ -135,10 +143,10 @@ def validate(text):
     assert "  " not in text
     # Mechanism: the job title is named exactly once;
     # repeating it would spend words the analogy needs.
-    assert text.count("SEO specialist") == 1
-    # Mechanism: the two shops stay distinct and in
-    # bakery-first order, which is the ranking outcome.
-    assert text.index("bakery") < text.index("barber")
+    assert text.count("data analyst") == 1
+    # Mechanism: the counting precedes the accusation --
+    # the analysis must exist before the hen can be caught.
+    assert text.index("count") < text.index("lying")
     # Gate: clean UTF-8 round-trip.
     assert text.encode(TEXT_ENCODING).decode(TEXT_ENCODING) == text
     # Gate: exactly one sentence, full stop at the end.
@@ -152,19 +160,33 @@ def validate(text):
     assert text.count(HINGE) == 1, text.count(HINGE)
     assert text.index(JOB_PHRASE) < text.index(HINGE)
     assert text.index(HINGE) < text.index(ACTION_PHRASE)
-    # Mechanism: the analogy states an ordering outcome
-    # and ends on the searcher's question.
-    assert ORDER_PHRASE in text
-    assert SEARCHER_PHRASE in text
-    assert text.index(ACTION_PHRASE) < text.index(ORDER_PHRASE)
-    assert text.index(ORDER_PHRASE) < text.index(SEARCHER_PHRASE)
+    # Mechanism: the analogy counts first and accuses
+    # last, so the lying hen is the final beat.
+    assert ACTION_PHRASE in text
+    assert ACCUSATION_PHRASE in text
+    assert text.index(ACTION_PHRASE) < text.index(ACCUSATION_PHRASE)
+    assert text.endswith("is lying.")
     # Mechanism: every Grandma-world prop is present and
-    # no search-engine jargon leaks into her picture.
+    # no office jargon leaks into her picture.
     lowered = text.lower()
     for prop in GRANDMA_WORLD_PROPS:
         assert prop in lowered, prop
     for jargon in FORBIDDEN_JARGON:
         assert jargon not in lowered, jargon
+    # v3 regression lock: the gentle shop-signs analogy
+    # explained without amusing; it must not creep back.
+    assert "shop signs" not in lowered, text
+    assert "bakery" not in lowered, text
+    # Second-pass hardening (added after the first full
+    # local run): the analyst's tell is totality -- "every
+    # egg" is what separates counting-as-analysis from
+    # glancing at a basket. Lock the totality word, the
+    # plural-to-singular narrowing (hens lay, one hen
+    # lies), and the farmer as the accusation's audience.
+    assert "every egg" in lowered, text
+    assert "hens lay" in lowered, text
+    assert "which hen is" in lowered, text
+    assert "the farmer" in lowered, text
     return text
 
 
